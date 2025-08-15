@@ -1,0 +1,103 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# API 参考
+
+## 核心类
+
+### LangManager
+
+主要的语言管理类，提供以下方法：
+
+```php
+// 设置语言
+setLocale(string $locale): bool
+
+// 获取当前语言
+getLocale(): string
+
+// 翻译文本
+trans(string $key, array $replace = [], string $locale = null): string
+
+// 检查语言是否可用
+isAvailable(string $locale): bool
+
+// 获取可用语言列表
+getAvailableLocales(): array
+
+// 自动检测语言
+detectLocale(): string
+```
+
+### 辅助函数
+
+全局可用的辅助函数：
+
+```php
+// 翻译文本
+lang_trans(string $key, array $replace = [], string $locale = null): string
+
+// 设置语言
+lang_set_locale(string $locale): bool
+
+// 获取当前语言
+lang_get_locale(): string
+
+// 获取可用语言列表
+lang_get_available_locales(): array
+
+// 检查语言是否可用
+lang_is_available(string $locale): bool
+```
+
+## 中间件
+
+### SetLocale 中间件
+
+自动设置用户语言，支持以下检测顺序：
+1. Session
+2. Cookie
+3. 浏览器语言
+4. 默认语言
+
+## 控制器
+
+### LangController
+
+提供语言管理相关的 API 接口：
+
+- `switch(string $locale)` - 切换语言
+- `current()` - 获取当前语言
+- `available()` - 获取可用语言列表
+- `detect()` - 自动检测语言
+
+## 配置选项
+
+在 `config/lang.php` 中配置：
+
+```php
+'locale' => env('APP_LOCALE', 'zh_CN'),
+'fallback_locale' => env('APP_FALLBACK_LOCALE', 'en'),
+'auto_detect' => env('LANG_AUTO_DETECT', true),
+'detection_order' => ['session', 'cookie', 'browser', 'default'],
+```
+
+## 路由
+
+默认路由前缀：`/lang`
+
+- `GET /lang/switch/{locale}` - 切换语言
+- `GET /lang/current` - 获取当前语言
+- `GET /lang/available` - 获取可用语言
+- `GET /lang/detect` - 自动检测
+
+## 命名空间
+
+- **主要命名空间**: `LaravelTools\Lang`
+- **控制器**: `LaravelTools\Lang\Controllers\LangController`
+- **中间件**: `LaravelTools\Lang\Middleware\SetLocale`
+- **服务提供者**: `LaravelTools\Lang\LangServiceProvider`
+
+

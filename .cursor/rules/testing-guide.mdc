@@ -1,0 +1,88 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# 测试指南
+
+## 运行测试
+
+### 安装依赖
+```bash
+composer install
+```
+
+### 运行所有测试
+```bash
+composer test
+```
+
+### 运行特定测试文件
+```bash
+./vendor/bin/phpunit tests/Unit/LangManagerTest.php
+```
+
+### 生成测试覆盖率报告
+```bash
+./vendor/bin/phpunit --coverage-html coverage
+```
+
+## 测试结构
+
+### 单元测试 (`tests/Unit/`)
+- `LangManagerTest.php` - 测试核心语言管理功能
+- `HelpersTest.php` - 测试辅助函数
+- `ServiceProviderTest.php` - 测试服务提供者
+
+### 功能测试 (`tests/Feature/`)
+- `LangControllerTest.php` - 测试控制器接口
+- `MiddlewareTest.php` - 测试中间件功能
+- `IntegrationTest.php` - 测试完整集成流程
+
+## 测试要求
+
+### 覆盖率目标
+- 总体覆盖率 > 90%
+- 核心类覆盖率 > 95%
+- 公共方法覆盖率 100%
+
+### 测试数据
+- 使用工厂模式创建测试数据
+- 模拟真实使用场景
+- 包含边界条件测试
+
+### 断言规范
+- 每个测试方法只测试一个功能点
+- 使用描述性的测试方法名
+- 包含正向和异常情况测试
+
+## 测试环境
+
+### 配置
+- 使用 `orchestra/testbench` 模拟 Laravel 环境
+- 测试数据库使用 SQLite 内存数据库
+- 配置文件使用测试专用配置
+
+### 清理
+- 每个测试后清理测试数据
+- 重置语言设置到默认状态
+- 清理缓存和会话数据
+
+## 持续集成
+
+### GitHub Actions
+- 自动运行测试套件
+- 检查代码覆盖率
+- 运行静态分析工具
+
+### 代码质量
+- 使用 PHPStan 进行静态分析
+- 使用 PHP CS Fixer 检查代码风格
+- 使用 PHPUnit 进行测试
+
+## 命名空间
+
+- **测试命名空间**: `LaravelTools\Lang\Tests`
+- **单元测试**: `LaravelTools\Lang\Tests\Unit`
+- **功能测试**: `LaravelTools\Lang\Tests\Feature`
+

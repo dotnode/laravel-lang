@@ -1,0 +1,79 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# 开发指南
+
+## 重要依赖
+
+### laravel-lang/lang 包
+**开发前必须安装**：`composer require laravel-lang/lang`
+
+该包提供基础的语言文件和翻译功能，是本插件的核心依赖。
+
+## 编码规范
+
+### PHP 代码规范
+- 遵循 PSR-12 编码标准
+- 使用 PHP 8.1+ 特性
+- 类名使用 PascalCase
+- 方法名使用 camelCase
+- 常量使用 UPPER_SNAKE_CASE
+
+### 文件组织
+- 每个类一个文件
+- 文件名与类名一致
+- 使用 PSR-4 自动加载标准
+- 命名空间: `LaravelTools\Lang`
+
+## 核心组件开发
+
+### LangManager 类
+- 主要的语言管理逻辑
+- 实现语言检测、切换、回退等功能
+- 保持单一职责原则
+- **注意**: 需要与 `laravel-lang/lang` 包的语言文件配合使用
+
+### 中间件开发
+- 继承 `Illuminate\Routing\Middleware`
+- 实现 `handle` 方法
+- 支持配置选项
+- **注意**: 确保与 `laravel-lang/lang` 的语言设置兼容
+
+### 控制器开发
+- 继承 `Illuminate\Routing\Controller`
+- 实现 RESTful 接口
+- 返回 JSON 响应
+- **注意**: 可以利用 `laravel-lang/lang` 提供的语言切换功能
+
+## 测试规范
+
+### 单元测试
+- 使用 PHPUnit 10+
+- 测试覆盖率 > 90%
+- 每个公共方法都要有测试
+- **注意**: 测试中需要模拟 `laravel-lang/lang` 包的功能
+
+### 功能测试
+- 使用 Orchestra Testbench
+- 测试 Laravel 集成功能
+- 模拟真实使用场景
+- **注意**: 确保测试环境包含 `laravel-lang/lang` 包
+
+## 文档要求
+
+### 代码注释
+- 所有公共方法必须有 PHPDoc
+- 复杂逻辑需要行内注释
+- 示例代码要清晰易懂
+- **注意**: 说明与 `laravel-lang/lang` 包的集成方式
+
+### README 更新
+- 新功能要及时更新文档
+- 包含使用示例
+- 说明配置选项
+- **注意**: 明确说明对 `laravel-lang/lang` 包的依赖要求
+
+
+

@@ -1,0 +1,48 @@
+---
+description: 
+globs: 
+alwaysApply: false
+---
+# Laravel Lang 项目概览
+
+这是一个专为 Laravel 12 设计的多语言支持包，提供了强大的国际化功能。
+
+## 重要说明
+
+**本插件需要引入 `laravel-lang/lang` 包作为核心依赖**，该包提供了基础的语言文件和翻译功能。
+
+## 项目结构
+
+- **入口点**: [composer.json](mdc:composer.json) - 定义包的基本信息和依赖
+- **核心服务**: [src/LangManager.php](mdc:src/LangManager.php) - 主要的语言管理类
+- **服务提供者**: [src/LangServiceProvider.php](mdc:src/LangServiceProvider.php) - Laravel服务提供者
+- **辅助函数**: [src/helpers.php](mdc:src/helpers.php) - 全局辅助函数
+- **控制器**: [src/Controllers/](mdc:src/Controllers) - 语言切换相关的控制器
+- **中间件**: [src/Middleware/](mdc:src/Middleware) - 语言设置中间件
+- **语言文件**: [lang/](mdc:lang) - 多语言翻译文件
+- **测试**: [tests/](mdc:tests) - 测试文件
+- **配置**: [config/](mdc:config) - 配置文件
+
+## 命名空间
+
+- **主要命名空间**: `LaravelTools\Lang`
+- **测试命名空间**: `LaravelTools\Lang\Tests`
+- **服务提供者**: `LaravelTools\Lang\LangServiceProvider`
+
+## 主要功能
+
+- 多语言环境支持
+- 自动语言检测
+- 智能回退机制
+- 中间件支持
+- 辅助函数
+- API支持
+- 完整的测试覆盖
+
+## 支持的语言
+
+简体中文、English、日本語、한국어、Français、Deutsch、Español、Português、Русский、العربية
+
+
+
+
